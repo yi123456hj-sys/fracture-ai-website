@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fracture Classification | Kyungwoon_University-Weihayi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand">Kyungwoon_University-Weihayi</div>
+      <select id="languageSelect" aria-label="Language">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ko">한국어</option>
+      </select>
+    </nav>
+    <section class="hero-content">
+      <p class="badge" data-i18n="badge">Medical AI · X-ray Image Analysis</p>
+      <h1 data-i18n="title">AI 骨折类型识别系统</h1>
+      <p class="subtitle" data-i18n="subtitle">上传 X-ray 图片，系统将返回 Top-3 预测结果、置信度和辅助建议。</p>
+      <a href="#analyzer" class="primary-btn" data-i18n="start">开始上传图片</a>
+    </section>
+  </header>
+
+  <main>
+    <section class="panel" id="analyzer">
+      <div class="section-title">
+        <p class="small-brand">Kyungwoon_University-Weihayi</p>
+        <h2 data-i18n="uploadTitle">上传 X-ray 图片</h2>
+        <p data-i18n="uploadDesc">支持 JPG、PNG、WEBP。请尽量上传清晰、无遮挡的影像。</p>
+      </div>
+
+      <div class="grid">
+        <div class="upload-card">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+          <label for="imageInput" class="drop-zone" id="dropZone">
+            <span class="icon">＋</span>
+            <strong data-i18n="choose">选择或拖拽图片</strong>
+            <small data-i18n="chooseHint">图片不会上传到服务器，当前版本在浏览器本地演示。</small>
+          </label>
+          <img id="preview" alt="Preview" />
+        </div>
+
+        <div class="result-card">
+          <h3 data-i18n="resultTitle">预测结果 Top-3</h3>
+          <div id="status" class="status" data-i18n="waiting">等待上传图片...</div>
+          <div id="results" class="results"></div>
+          <div class="notice">
+            <strong data-i18n="noticeTitle">重要说明：</strong>
+            <span data-i18n="noticeText">GitHub Pages 只能运行静态网页。真正高准确率模型需要连接后端 API 或把模型转换为 ONNX / TensorFlow.js。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel info-panel">
+      <p class="small-brand">Kyungwoon_University-Weihayi</p>
+      <h2 data-i18n="classesTitle">支持的骨折类别</h2>
+      <div class="class-list" id="classList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Kyungwoon_University-Weihayi · <span data-i18n="footer">For research and education only.</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
